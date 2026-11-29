@@ -22,7 +22,7 @@ public class StartMenuController : MonoBehaviour
 
     [Header("Panel Content")]
     [TextArea(4, 10)]
-    public string creditsText = "CLOSER TO MEMORY\n\nCredits coming soon.";
+    public string creditsText = "CLOSER TO MEMORY\n\nUnity Asset Store. Educational Purposes Only";
 
     [TextArea(6, 12)]
     public string howToPlayText =
