@@ -30,7 +30,7 @@ public class StartMenuController : MonoBehaviour
         "WASD — Move\n" +
         "Shift — Run   |   Ctrl — Crouch   |   Space — Jump\n" +
         "Mouse — Look Around\n" +
-        "Left Click — Shoot\n" +
+        "Left Click — Shoot   |   E — Collect Item\n" +
         "Space / E / Esc — Close Pop-up\n\n" +
         "OBJECTIVE\n" +
         "Kill 20 enemies, collect 15 glowing items, and view\n" +
