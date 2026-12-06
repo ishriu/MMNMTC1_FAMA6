@@ -35,6 +35,7 @@ public class PopupManager : MonoBehaviour
     public event Action<int> OnPopupClosed;
 
     private int nextPopupIndex = 0;
+    private int openedFrame = -1;
     private AudioSource audioSource;
     private FirstPersonLook cachedLook;
     private FirstPersonMovement cachedMovement;
@@ -82,7 +83,7 @@ public class PopupManager : MonoBehaviour
 
     void Update()
     {
-        if (!IsPopupOpen)
+        if (!IsPopupOpen || Time.frameCount <= openedFrame)
         {
             return;
         }
@@ -139,6 +140,7 @@ public class PopupManager : MonoBehaviour
             popupPanel.SetActive(true);
         }
 
+        openedFrame = Time.frameCount;
         SetGameplayPaused(true);
     }
 
