@@ -36,6 +36,22 @@ public class collectItems : MonoBehaviour
         }
 
         Instance = this;
+
+        // Attach procedural floating/spinning before legacy Animators evaluate their first frame
+        GameObject[] found = GameObject.FindGameObjectsWithTag("kolek");
+        trackedCollectibles.Clear();
+        for (int i = 0; i < found.Length; i++)
+        {
+            GameObject item = found[i];
+            trackedCollectibles.Add(item);
+
+            FloatingCollectible floater = item.GetComponent<FloatingCollectible>();
+            if (floater == null)
+            {
+                floater = item.AddComponent<FloatingCollectible>();
+            }
+            floater.Initialize();
+        }
     }
 
     void Start()
@@ -50,10 +66,6 @@ public class collectItems : MonoBehaviour
         {
             playerCamera = Camera.main;
         }
-
-        GameObject[] found = GameObject.FindGameObjectsWithTag("kolek");
-        trackedCollectibles.Clear();
-        trackedCollectibles.AddRange(found);
 
         EnsurePromptUI();
         SetPromptVisible(false);
